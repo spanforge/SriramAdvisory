@@ -1,6 +1,6 @@
 # Sriram Advisory
 
-A minimal one-page website introducing Think Sriram, AInternals, and Adoptrivo.
+A minimal one-page website introducing Think Sriram, AInternals, and Spanforge.
 
 The website source and deployment instructions are in [sriram-advisory](sriram-advisory/README.md).
 

@@ -11,8 +11,15 @@ const routes = new Map([
   ['/assets/favicon.svg', ['assets/favicon.svg', 'image/svg+xml']],
   ['/favicon.ico', ['assets/favicon.svg', 'image/svg+xml']],
   ['/assets/social-preview.png', ['assets/social-preview.png', 'image/png']],
-  ...['think-sriram', 'ainternals', 'adoptrivo'].map(name => [`/assets/${name}.webp`, [`assets/${name}.webp`, 'image/webp']]),
+  ['/assets/spanforge.svg', ['assets/spanforge.svg', 'image/svg+xml']],
+  ...['think-sriram', 'ainternals'].map(name => [`/assets/${name}.webp`, [`assets/${name}.webp`, 'image/webp']]),
 ]);
+// Mirror the production security headers from vercel.json (minus HSTS, which needs HTTPS).
+const securityHeaders = {
+  'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
 const port = Number(process.env.PORT || 3000);
 createServer(async (request, response) => {
   const route = routes.get(new URL(request.url, 'http://localhost').pathname);
@@ -23,7 +30,7 @@ createServer(async (request, response) => {
   }
   try {
     const body = await readFile(new URL(route[0], root));
-    response.writeHead(200, { 'Content-Type': route[1], 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(200, { 'Content-Type': route[1], ...securityHeaders });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch {
     response.writeHead(500);

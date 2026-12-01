@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720">
+  <rect width="720" height="720" fill="#101e30"/>
+  <g transform="translate(168 52) scale(8)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 32h30M12 32v-8l12-10 12 10v8" stroke="#f7f6f2"/>
+    <path d="M15 28h18m-9-5v9" stroke="#92d2c8"/>
+  </g>
+  <text x="360" y="430" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="-2" fill="#f7f6f2">Spanforge</text>
+  <text x="360" y="496" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#92d2c8">Understand. Govern. Assure.</text>
+</svg>
